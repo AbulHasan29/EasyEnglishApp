@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English is Easy</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      .active{
+        background-color:blue;
+      }
+    </style>
+</head>
+<body>
+    <header>
+       <nav class="bg-stone-200 p-5 border-b-2">
+           <div class="mx-7 flex justify-between">
+               <div class="flex items-center ">
+                   <h1>English</h1>
+                   <img src="assets/logo.png" alt="">
+                   <h1>জানালা</h1>
+               </div>
+               <div class="flex gap-4">
+                    <button id="faq-btn" class="flex btn border-slate-700 hover:bg-blue-700 hover:text-white"><img src="assets/fa-circle-question.png" alt="">FAQ</button>
+                    <button id="learn-btn" class="flex btn border-slate-700 hover:bg-blue-700 hover:text-white"><img src="assets/fa-book-open.png" alt="">Learn</button>
+                    <button id="logout-btn" class="flex btn border-slate-700 hover:bg-blue-700 hover:text-white"><img src="assets/fa-arrow-right-from-bracket.png" alt="">Logout</button>
+               </div>
+           </div>
+       </nav>
+<!-- Banner section -->
+      
+       <div id="banner-section" class="flex justify-between mx-24 mt-8">
+        <div class="items-center">
+            <h1><span class="text-cyan-700 text-5xl font-bold">English</span><span class="text-5xl text-black font-bold"> is Easy!!</span></h1>
+            <p class="mt-9 mb-8">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+            <div class="card-body">
+                <fieldset class="fieldset">
+                  <label class="fieldset-label">Name</label>
+                  <input type="text" class="input" placeholder="Enter Your Name" />
+                  <label class="fieldset-label">Password</label>
+                  <input type="password" class="input" placeholder="Password" />
+                  <div><a class="link link-hover">Forgot password?</a></div>
+                  <button id="login-btn" class="btn btn-primary w-3/12 mt-4">Get Started</button>
+                </fieldset>
+              </div>
+        </div>
+        <div>
+            <img src="assets/hero-student.png" alt="">
+        </div>
+       </div>
+
+    </header>
+    <main>
+              <!-- Learning section -->
+        <div id="learn-section" class="mx-24 items-center text-center mt-32">
+            <div>
+            <h1 class="font-bold text-3xl mb-5"><span class="text-cyan-500">Let's</span> Learn Vocabularies</h1>
+            </div>
+            <!--lesson container  -->
+            <div id="button-container" class="grid grid-cols-7 gap-2">
+            </div>
+            <!-- loader -->
+             <div id="loader" class="text-center py-10 hidden">
+              <span class="loading loading-dots loading-xl"></span>
+             </div>
+            <!-- word container -->
+             <div id="word-container" class="grid grid-cols-3 w-11/12 gap-2 mt-12">
+                 <div class="ml-60 w-full">
+                     <p class="text-xs">আপনি এখনো কোন Lesson Select করেন নি </p>
+                     <h1 class="text-xl font-bold mt-5">একটি Lesson Select করুন।</h1>
+                 </div>
+             </div>
+             
+             <!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="wordDetails.showModal()">open modal</button> -->
+<dialog id="wordDetails" class="modal">
+  <div class="modal-box">
+   <div id="detailsContainer"></div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+           
+        </div>
+       
+
+        <!-- Question section -->
+         <div id="faq-section" class="mt-36 mx-6">
+            <h1 class="font-bold text-2xl items-center text-center"><span class="text-cyan-400">Frequently</span> Asked Questions</h1>
+
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-2" checked="checked" />
+                <div class="collapse-title font-semibold">1.What is the difference between var,let and const?</div>
+                <div class="collapse-content text-sm">1.var: It is function-scoped and can be redeclared or updated. It is hoisted but not block-scoped, leading to potential issues. <br>2.let: It is block-scoped and can be updated but not redeclared within the same scope. It is also hoisted but not initialized until declared. <br>3.const: It is block-scoped and cannot be updated or redeclared. It must be assigned a value at the time of declaration.</div>
+              </div>
+              <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">2.What is the difference between map(), forEach(), and filter()?</div>
+                <div class="collapse-content text-sm">1.map(): Creates a new array by applying a function to each element of the original array. It does not modify the original array.<br>2.forEach(): Iterates through an array and executes a function for each element but does not return a new array. It simply performs an operation. <br>3.filter(): Returns a new array containing only elements that satisfy a given condition (i.e., elements for which the callback function returns `true`).</div>
+              </div>
+              <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">3. Explain arrow functions and how they are different from regular functions</div>
+                <div class="collapse-content text-sm">Arrow functions (=>) provide a concise syntax for writing functions in JavaScript. Example:
+                    const add = (a, b) => a + b;
+                    Unlike regular functions, arrow functions do not have their own this; they inherit this from the surrounding lexical scope.They cannot be used as constructors and do not have a prototype property, so they cannot be instantiated using new.Arrow functions do not have their own arguments object, making them unsuitable for functions requiring dynamic argument handling.</div>
+              </div>
+              <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">4.How JavaScript Promises work?</div>
+                <div class="collapse-content text-sm">JavaScript Promises represent the eventual completion (or failure) of an asynchronous operation and return a value in the future.A Promise has three states: pending, fulfilled, or rejected, and it can be handled using .then() for success and .catch() for errors.</div>
+              </div>
+              <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">5.How closures work in JavaScript?</div>
+                <div class="collapse-content text-sm">A closure is a function that remembers the variables from its outer scope even after the outer function has finished executing.This happens because JavaScript functions retain access to the lexical scope in which they were created.</div>
+              </div>
+         </div>
+    </main>
+
+    <!--Footer section start  -->
+    <footer class="mt-28 flex justify-between mx-12 mb-12 items-center">
+     <div>
+        <div class="flex items-center ">
+            <h1>English</h1>
+            <img src="assets/logo.png" alt="">
+            <h1>জানালা</h1>
+        </div>
+        <h1 class="mt-3 text-base">ইংরেজি শিখুন সহজে</h1>
+        <h1 class="mt-3 text-xs">Providing ED-Tech Applications since 2025</h1>
+     </div>
+     <div>
+        <h1>FOLLOW US</h1>
+        <div class="grid grid-cols-3 gap-2 items-start text-center mt-5">
+            <a href="https://web.facebook.com/AbulHasan297/"><img src="assets/fb-thumb.png" alt="" srcset=""></a>
+            <a href="https://www.youtube.com/"><img src="assets/youtube-thumb.png" alt="" srcset=""></a>
+            <a href="https://www.instagram.com/"><img src="assets/instagram-thumb.png" alt="" srcset=""></a>
+        </div>
+     </div>
+    </footer>
+
+    <script src="script/btn.js"></script>
+    <script src="script/hide.js"></script>
+    <script src="script/index.js "></script>
+</body>
+</html>
